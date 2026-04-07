@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- HOME PAGE -->
+  <section id="home-page" class="page active">
+    <div class="home-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+    </div>
+    <div class="home-content">
+      <div class="badge">&#9889; Test Your Knowledge</div>
+      <h1 class="home-title">Quiz<span>Master</span></h1>
+      <p class="home-sub">Challenge yourself with 40 hand-crafted questions across JavaScript, science, history, and general knowledge.</p>
+      <div class="home-stats">
+        <div class="stat"><span>40</span><label>Questions</label></div>
+        <div class="stat"><span>13</span><label>Categories</label></div>
+        <div class="stat"><span>30s</span><label>Per Q</label></div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Start Quiz &rarr;</button>
+    </div>
+  </section>
+
+  <!-- QUESTION PAGE -->
+  <section id="question-page" class="page">
+    <div class="quiz-header">
+      <div class="q-meta">
+        <span id="q-category" class="category-tag">Science</span>
+        <span id="q-counter">1 / 10</span>
+      </div>
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 44 44">
+          <circle class="ring-bg" cx="22" cy="22" r="18" />
+          <circle id="ring-fill" class="ring-fill" cx="22" cy="22" r="18" />
+        </svg>
+        <span id="timer-text">30</span>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <div class="buddy-bar">
+      <div class="buddy-avatar" aria-hidden="true">&#10024;</div>
+      <div>
+        <p class="buddy-title">Quiz Buddy</p>
+        <p id="buddy-line" class="buddy-line">Pick an option and let's keep rolling!</p>
+      </div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <p id="question-text" class="question-text">Question goes here?</p>
+      <div id="options-container" class="options-grid"></div>
+    </div>
+
+    <div class="quiz-footer">
+      <button id="prev-btn" class="btn-secondary" onclick="prevQuestion()">&larr; Prev</button>
+      <div class="footer-hint" id="footer-hint">Answer to unlock Next</div>
+      <button class="btn-skip" onclick="skipQuestion()">Skip &rarr;</button>
+      <button id="next-btn" class="btn-primary" onclick="nextQuestion()">Next &rarr;</button>
+    </div>
+  </section>
+
+  <!-- RESULT PAGE -->
+  <section id="result-page" class="page">
+    <div class="result-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+    </div>
+    <div class="result-content">
+      <div id="result-emoji" class="result-emoji">&#127881;</div>
+      <h2 id="result-title" class="result-title">Brilliant!</h2>
+      <p id="result-sub" class="result-sub">You answered 8 out of 10 questions correctly.</p>
+
+      <div class="score-circle">
+        <svg viewBox="0 0 120 120">
+          <circle class="score-bg" cx="60" cy="60" r="50" />
+          <circle id="score-arc" class="score-arc" cx="60" cy="60" r="50" />
+        </svg>
+        <div class="score-label">
+          <span id="score-num">80</span>
+          <small>%</small>
+        </div>
+      </div>
+
+      <div class="result-breakdown">
+        <div class="breakdown-item correct">
+          <span id="correct-count">8</span>
+          <label>Correct</label>
+        </div>
+        <div class="breakdown-item wrong">
+          <span id="wrong-count">2</span>
+          <label>Wrong</label>
+        </div>
+        <div class="breakdown-item skipped">
+          <span id="skipped-count">0</span>
+          <label>Skipped</label>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" onclick="restartQuiz()">Play Again</button>
+        <button class="btn-secondary" onclick="reviewAnswers()">Review Answers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW MODAL -->
+  <div id="review-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Answer Review</h3>
+        <button onclick="closeReview()" class="close-btn">&times;</button>
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
